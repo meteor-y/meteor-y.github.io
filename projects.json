@@ -1,0 +1,20 @@
+[
+  {
+    "name": "库存管理系统",
+    "description": "管理货架与商品出入库",
+    "tech": "Python",
+    "url": "https://github.com/meteor-y/2/blob/main/test2.py"
+  },
+  {
+    "name": "互动请假条",
+    "description": "一次关于按钮反馈的网页实验",
+    "tech": "HTML / JS",
+    "url": "https://github.com/meteor-y/2/blob/main/请假申请.html"
+  },
+  {
+    "name": "集合运算",
+    "description": "用代码实现集合的基本操作",
+    "tech": "C",
+    "url": "https://github.com/meteor-y/2/blob/main/experience.c"
+  }
+]

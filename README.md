@@ -1,0 +1,30 @@
+# Meteor
+
+[打开个人主页](https://meteor-y.github.io/) · [查看最近一次发布](https://github.com/meteor-y/meteor-y.github.io/actions/workflows/pages.yml)
+
+## 更新内容
+
+登录 GitHub，打开下面的文件，点右上角铅笔。改完后点 **Commit changes**，提交到 `main`。网站会自动重新发布。这个仓库公开可见，请只提交愿意公开的内容和联系方式。
+
+- [个人介绍](profile.json) 中可以改名字、简介和兴趣。邮箱留空会隐藏邮件入口。
+- [项目列表](projects.json) 按文件顺序显示。复制一个完整的项目条目可以添加项目，相邻条目之间加英文逗号，最后一个条目后不加。链接要以 `https://` 开头。
+- [头像](images/avatar.png) 可以用同名 PNG 文件替换。建议上传正方形图片。
+- [How do you measure a year?](essays/how-do-you-measure-a-year.md) 第一行是标题，空一行后直接写正文，段落之间留一个空行。只有标题时，首页仅列出篇名。加入正文后，篇名会自动变成文章链接。
+
+## 新增随笔
+
+在 [essays](essays/) 文件夹里点 **Add file**，选择 **Create new file**。建议用日期和英文短名命名，例如 `2026-12-31-winter.md`。文章按文件名倒序排列。
+
+```markdown
+# 冬日
+
+第一段正文。
+
+第二段正文。
+```
+
+图片放入 [images](images/) 后，在文章中写 `![照片说明](../images/winter.jpg)` 即可。不要粘贴来自不可信来源的 HTML 或脚本。
+
+## 本地预览
+
+使用 Node.js 22，在本仓库目录运行 `npm ci --ignore-scripts` 和 `npm run build`，然后打开 `dist/index.html`。修改后重新构建即可。浏览器端不需要第三方脚本。动画在系统开启减少动态效果时默认暂停，也可通过头像旁的按钮控制。

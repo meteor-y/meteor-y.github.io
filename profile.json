@@ -1,0 +1,9 @@
+{
+  "name": "Meteor",
+  "github": "meteor-y",
+  "avatar": "images/avatar.png",
+  "email": "",
+  "interests": ["编程", "交互设计", "随笔"],
+  "greeting": "你好，我是 Meteor。",
+  "intro": "我在这里记录做过的项目，也写下还在变化的想法。"
+}
