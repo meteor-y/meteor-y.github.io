@@ -13,33 +13,25 @@
   const clamp = x => Math.min(1,Math.max(0,x));
   const mix = (a,b,f) => a+(b-a)*f;
   let w,h,base,origin,amplitude,source,scale,phone;
-  let introLeft, introTop, introRight, pointerType, offsetX, offsetY;
-  const clearArea = document.createElement('canvas');
-  const mask = clearArea.getContext('2d');
+  let introTop, pointerType, offsetX, offsetY;
   const smooth = n => clamp(n)**2*(3-2*clamp(n));
   const textRects = [];
 
-  // Measure the actual lines, including wraps. Keep soft white margins around the ink.
-  function protectText(box, bottom) {
+  // Only the onion yields to text. The fine filaments cross the entire backdrop.
+  function measureText(box) {
     textRects.length=0;
-    clearArea.width=Math.ceil(box.width);
-    clearArea.height=Math.ceil(bottom+38);
-    mask.shadowColor='#000';
-    mask.shadowBlur=15;
     const range=document.createRange();
     const protectedContent = [
       '.intro h1', '.intro p', '.identity', '.interests', 'header a',
-      'section h2', '.row span', '.pager-controls', '.pager-info', '.essay:not([hidden])'
+      'section h2', '.row span', '.pager-controls', '.pager-info', '.essay:not([hidden])', '.companion'
     ];
     for(const el of document.querySelectorAll(protectedContent.join(','))){
       range.selectNodeContents(el);
-      const rects=el.matches('.identity,.interests,.pager-controls,.pager-info') ?
+      const rects=el.matches('.identity,.interests,.pager-controls,.pager-info,.companion') ?
         [el.getBoundingClientRect()] : range.getClientRects();
       for(const rect of rects){
         const x=rect.left-box.left, y=rect.top-box.top;
-        if(el.closest('.intro')) introRight=Math.max(introRight,x+rect.width);
         textRects.push({x,y,right:x+rect.width,bottom:y+rect.height});
-        if(y>=0 && y<clearArea.height)mask.fillRect(x-10,y-7,rect.width+20,rect.height+14);
       }
     }
   }
@@ -57,10 +49,8 @@
     const top=box.top;
     offsetX=box.left;
     offsetY=top;
-    introLeft=introBox.left-box.left;
-    introRight=introLeft;
     introTop=introBox.top-top;
-    protectText(box,introBox.bottom-top);
+    measureText(box);
     const d=Math.min(devicePixelRatio||1,2);
     canvas.width=Math.round(w*d); canvas.height=Math.round(h*d);
     ctx.setTransform(d,0,0,d,0,0);
@@ -98,29 +88,23 @@
   window.addEventListener('scroll',leave,{passive:true});
 
   // Each family has its own phase and speed. All react to the same moving focal point.
-  const bands=Array.from({length:68},(_,i)=>({
+  const bands=Array.from({length:96},(_,i)=>({
     group:i%5, phase:sin(i*37.1), spread:cos(i*19.7),
     tint:i%13===0?'240,143,212':i%3===0?'89,183,254':'73,133,249',
     alpha:i%13===0?.22:.065+.078*(.5+.5*sin(i*68))
   }));
 
-  // A second stream climbs out of the lotus and arcs over the text. The two
-  // currents turn into one another in the open space on the right.
+  // Five braids fan out from the lotus, crossing at different speeds and heights.
   function upperPath(x,b){
     const u=(x-origin)/(w-origin);
-    const phase=b.group*1.18+b.phase*.48;
-    const drift=time*(.31+b.group*.043);
-    const width=(introLeft-origin)*(.62+.105*b.spread+.08*sin(phase-drift));
-    const rise=1-exp(-(((x-origin)/width)**2));
-    const roof=introTop*(.50+.23*sin(14*u+phase-drift)+.13*b.spread*cos(21*u+drift));
-    const start=source+scale*(.18*b.spread+.08*sin(phase+drift));
-    const t=(x-introRight)/Math.max(w-introRight,145);
-    const center=.42+.19*b.spread+.10*sin(phase+drift)-.08*b.phase;
-    const bend=(1+Math.tanh((t-center)*3.8))*.5;
-    const end=base+scale*(.16*b.spread+.18*sin(phase+drift*1.3));
-    const y=mix(mix(start,roof,rise),end,bend);
-    const wave=sin(clamp(t)*PI)*(.13+.08*b.phase)*scale*sin(phase+time*.64);
-    return attract(x,y+wave,b,.6);
+    const spread=1-exp(-u*6);
+    const span=base-introTop*.46;
+    const drift=time*(.26+b.group*.036);
+    const phase=b.group*1.13+.48*b.phase;
+    const height=.48+.27*sin(phase+u*5.3-drift)
+      +.17*cos(10*u+phase*.6+drift*.7)+.08*b.spread*sin(15*u+drift);
+    const y=mix(source+scale*.12*b.spread,introTop*.4+span*height,spread);
+    return attract(x,y,b,.75);
   }
   function attract(x,y,b,strength){
     const dx=(x-mouse.x)/Math.min(190,w*.19);
@@ -159,37 +143,24 @@
     ctx.fillStyle=light;ctx.fillRect(x-r,y-r,2*r,2*r);
   }
   function drawUpper(){
-    const room=clamp((w-introRight-50)/175);
-    const fade=ctx.createLinearGradient(introRight,0,w,0);
-    fade.addColorStop(0,'#fff');
-    fade.addColorStop(1,'rgba(255,255,255,'+room+')');
-    for(let i=0;i<30;i++){
-      const b=bands[i%bands.length];
+    for(const b of bands){
       ctx.beginPath();
       for(let x=origin;x<w+7;x+=7)ctx.lineTo(x,upperPath(x,b));
-      ctx.strokeStyle='rgba('+b.tint+','+b.alpha*.97+')';
+      ctx.strokeStyle='rgba('+b.tint+','+b.alpha*.74+')';
       ctx.stroke();
     }
-    // Thin rising trails cross the descending arc in the open right margin.
-    const right=w-introRight;
-    if(right>120){
-      for(let i=0;i<15;i++){
-        const b=bands[i%bands.length];
-        const phase=.55*time+.5*b.phase;
-        const start=origin+(w-origin)*.36;
-        const endY=introTop*(1+.57*b.phase+.27*sin(phase));
-        const y=base+scale*(.08*b.spread+.12*sin(phase));
-        ctx.beginPath();
-        ctx.moveTo(start,y);
-        ctx.bezierCurveTo(introRight+right*.24,base-scale*(.57+.10*cos(phase)),
-          introRight+right*(.23+.25*b.spread),endY+scale*.18,w+2,endY);
-        const tint=ctx.createLinearGradient(start,0,w,0);
-        tint.addColorStop(0,'rgba('+b.tint+',0)');
-        tint.addColorStop(.6,'rgba('+b.tint+','+b.alpha+')');
-        tint.addColorStop(1,'rgba('+b.tint+',.03)');
-        ctx.strokeStyle=tint;
-        ctx.stroke();
-      }
+    // Rising, longer arcs keep the space between the braids in motion.
+    for(let i=0;i<38;i++){
+      const b=bands[i%bands.length];
+      const phase=.4*time+i*.51;
+      const y=source+scale*.24*sin(phase);
+      const end=base*(.48+.42*cos(phase*.7));
+      ctx.beginPath();
+      ctx.moveTo(origin,y);
+      ctx.bezierCurveTo(w*.39,base*(.51+.41*b.phase),
+        w*.68,base*(.48+.59*sin(phase)),w+2,end);
+      ctx.strokeStyle='rgba('+b.tint+','+b.alpha*.48+')';
+      ctx.stroke();
     }
     for(let i=0;i<5;i++){
       const t=(time*(.032+i*.003)+.21*i+.06)%1;
@@ -212,12 +183,21 @@
       star(x,y,i===2?6:3.2);
       ctx.restore();
     }
-    if(room<1){
-      ctx.save();
-      ctx.globalCompositeOperation='destination-in';
-      ctx.fillStyle=fade;
-      ctx.fillRect(0,0,w,base+scale);
-      ctx.restore();
+  }
+  function drawMobile(){
+    // The smaller layout has the greeting below the lotus.
+    for(let i=0;i<42;i++){
+      const b=bands[i%bands.length];
+      const phase=b.group*1.17+time*.33+b.phase*.46;
+      ctx.beginPath();
+      for(let x=origin;x<=w+6;x+=6){
+        const u=(x-origin)/(w-origin);
+        const y=mix(source,introTop+scale*(.05+.42*sin(phase+4*u)+.13*b.spread),
+          smooth(u*1.45));
+        ctx.lineTo(x,attract(x,y,b,.72));
+      }
+      ctx.strokeStyle='rgba('+b.tint+','+b.alpha*.67+')';
+      ctx.stroke();
     }
   }
   function drawOnion(){
@@ -240,11 +220,12 @@
   function draw(){
     ctx.clearRect(0,0,w,h);
     ctx.lineWidth=phone?.78:.89;
-    if(!phone)drawUpper();
+    if(phone)drawMobile();
+    else drawUpper();
     for(const b of bands){
       ctx.beginPath();
       for(let x=0;x<=w+8;x+=8)ctx.lineTo(x,elevation(x,b));
-      ctx.strokeStyle='rgba('+b.tint+','+b.alpha+')';ctx.stroke();
+      ctx.strokeStyle='rgba('+b.tint+','+b.alpha*.88+')';ctx.stroke();
     }
     // A high arc and a handful of drifting points pick out the moving filaments.
     for(let i=0;i<7;i++){
@@ -278,10 +259,6 @@
         ctx.stroke();
       }
     }
-    ctx.save();
-    ctx.globalCompositeOperation='destination-out';
-    ctx.drawImage(clearArea,0,0);
-    ctx.restore();
     drawOnion();
   }
   function tick(now){
@@ -297,6 +274,7 @@
   }
   function update(){
     cancelAnimationFrame(frame);
+    window.dispatchEvent(new CustomEvent('meteor-motion',{detail:{paused}}));
     if(paused || document.hidden)leave();
     toggle.hidden=false;
     toggle.classList.toggle('still',paused);

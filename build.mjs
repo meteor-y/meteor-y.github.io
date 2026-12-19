@@ -6,6 +6,7 @@ process.chdir(fileURLToPath(new URL('.', import.meta.url)));
 const read = file => readFileSync(file, 'utf8').replace(/^\uFEFF/, '');
 const p = JSON.parse(read('profile.json'));
 const projects = JSON.parse(read('projects.json'));
+const companion = read('cat.html');
 const esc = s => String(s).replaceAll('&', '&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const github = 'https://github.com/' + encodeURIComponent(p.github);
 const ghIcon = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.79-.25.79-.56v-2.17c-3.22.7-3.9-1.37-3.9-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.16.08 1.78 1.2 1.78 1.2 1.03 1.77 2.71 1.26 3.37.97.1-.75.41-1.26.74-1.55-2.57-.29-5.28-1.29-5.28-5.73 0-1.27.45-2.3 1.19-3.11-.12-.3-.52-1.48.11-3.07 0 0 .97-.31 3.19 1.19a11.1 11.1 0 0 1 5.8 0c2.21-1.5 3.18-1.19 3.18-1.19.64 1.59.24 2.77.12 3.07.74.81 1.19 1.84 1.19 3.11 0 4.45-2.71 5.43-5.29 5.72.42.36.79 1.06.79 2.15v3.19c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg>`;
@@ -24,6 +25,7 @@ function page(title, body, home=false) {
 <title>${esc(title)}</title>
 <link rel="icon" href="${base}images/meteor.svg">
 <link rel="stylesheet" href="${base}style.css">
+<link rel="stylesheet" href="${base}cat.css">
 </head>
 <body>
 <header><div class="top">
@@ -33,6 +35,7 @@ function page(title, body, home=false) {
   </nav>
 </div></header>
 ${body}
+<script src="${base}cat.js"></script>
 </body>
 </html>`;
 }
@@ -40,7 +43,7 @@ ${body}
 // Only the static output under dist is deployed.
 rmSync('dist', {recursive:true, force:true});
 mkdirSync('dist/essays', {recursive:true});
-for (const file of ['images','style.css','flow.js','essays.js']) cpSync(file, 'dist/'+file, {recursive:true});
+for (const file of ['images','style.css','flow.js','essays.js','cat.css','cat.js']) cpSync(file, 'dist/'+file, {recursive:true});
 const essaysPerPage = 1;
 if (!Number.isInteger(essaysPerPage) || essaysPerPage < 1) throw Error('每页随笔数必须是正整数');
 const essayAnchor = n => n === 1 ? 'essays' : 'essays-' + n;
@@ -54,7 +57,7 @@ for (const file of readdirSync('essays').filter(f=>f.endsWith('.md')).sort().rev
   const label = esc(title) + trail;
   if (text) {
     const pageNumber = Math.floor(entries.length / essaysPerPage) + 1;
-    const article = `<main class="reader"><article><h1>${esc(title)}</h1>${marked.parse(text)}</article><a href="../index.html#${essayAnchor(pageNumber)}">返回随笔</a></main>`;
+    const article = `<div class="reading-room">${companion}<main class="reader"><article><h1>${esc(title)}</h1>${marked.parse(text)}</article><a href="../index.html#${essayAnchor(pageNumber)}">返回随笔</a></main></div>`;
     writeFileSync('dist/essays/'+slug, page(title+' · '+p.name, article));
     entries.push(`<a class="essay" href="essays/${encodeURIComponent(slug)}">${label}</a>`);
   } else {
@@ -74,7 +77,8 @@ const home = `<div class="scene">
 <img id="onion" src="images/onion.svg" alt="" width="38" height="44" hidden>
 <main>
   <aside>
-    <img id="avatar" src="${esc(p.avatar)}" alt="${esc(p.name)} 的头像" width="180" height="180">
+    <div class="profile">
+    <button type="button" class="avatar-touch" aria-label="点一下头像，给星团送花" title="给星团送花"><img id="avatar" src="${esc(p.avatar)}" alt="${esc(p.name)} 的头像" width="180" height="180"></button>
     <div class="identity">
       <div class="signature">${esc(p.name)}</div>
       <a class="handle" href="${github}">@${esc(p.github)}</a>
@@ -85,6 +89,8 @@ const home = `<div class="scene">
       </div>
     </div>
     <div class="interests">${p.interests.map(esc).join('<span>·</span>')}</div>
+    </div>
+    ${companion}
   </aside>
   <div class="content">
     <div class="intro"><h1>${esc(p.greeting)}</h1><p>${esc(p.intro)}</p></div>

@@ -1,0 +1,115 @@
+.companion{
+  --look-x:0px;--look-y:0px;--turn:0deg;
+  --progress:0%;
+  width:min(100%,244px);
+  margin:clamp(22px,2vw,36px) auto 0;
+  color:#526887;
+  text-align:center;
+  font:400 .9rem/1.5 "PingFang SC","Microsoft YaHei",sans-serif;
+}
+.cat-stage{display:block;position:relative;width:100%;margin:auto;touch-action:pan-y;user-select:none;-webkit-tap-highlight-color:transparent}
+.kitten{display:block;width:100%;overflow:visible}
+.cat-stage:hover{cursor:grab}
+.cat-stage:active{cursor:grabbing}
+.kitten [data-part]{pointer-events:visiblePainted}
+.kitten .toy{touch-action:none;cursor:grab}
+.pet-feedback{min-height:1.6em;overflow-wrap:anywhere;letter-spacing:.035em;margin:2px auto 5px;font-size:.89rem}
+.pet-tools{display:flex;justify-content:center;align-items:center;gap:clamp(0px,.28vw,5px)}
+.pet-tools button{display:grid;place-items:center;flex:0 1 37px;min-width:29px;height:36px;border-radius:50%;transition:background .2s,color .2s,transform .2s}
+.pet-tools button:hover,.pet-tools button[aria-pressed=true],.pet-tools button[aria-expanded=true]{background:#edf4ff;color:var(--blue);transform:translateY(-1px)}
+.pet-tools svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.pet-tools [aria-pressed=true] .off,.pet-tools [aria-pressed=false] .on{display:none}
+.pet-album{border-top:1px solid var(--rule);margin-top:10px;padding:10px 5px;text-align:left;font-size:.88rem}
+.pet-album p{padding-bottom:4px;color:#365584}
+.pet-album li{display:flex;align-items:baseline;gap:9px;line-height:1.88;color:#59687b}
+.pet-album li::before{content:'✧';color:#8198b5}
+.pet-album li.found::before{content:'✦';color:#e3a33f}
+.pet-album li.found{color:#376bc1}
+.reading-room{display:grid;grid-template-columns:clamp(174px,17vw,220px) minmax(0,740px);gap:clamp(30px,5vw,86px);max-width:1180px;width:92%;margin:auto;align-items:start}
+.reading-room .reader{width:100%;margin:0}
+.reading-room .companion{position:sticky;top:clamp(14px,14vh,154px);margin:0;max-height:95vh;overflow:auto;scrollbar-width:thin}
+.reading-room .cat-stage{width:86%}
+.reading-room .pet-feedback:after{content:"";display:block;width:86%;margin:9px auto 6px;height:3px;border-radius:4px;background:linear-gradient(90deg,#6c9df4 var(--progress),#edf1f7 var(--progress))}
+.reading-room .kitten .glasses{opacity:.88}
+.reading-room .companion.asleep .glasses{opacity:0}
+.companion.playing .cat-stage{touch-action:none}
+.companion [data-do=stars][aria-expanded=true]{color:#c4892c}
+.avatar-touch.bloom{animation:lotus 1s ease-out}
+@keyframes lotus{40%{box-shadow:0 0 0 8px #feddec80,0 0 0 18px #91baff33,0 0 30px #a4d1ff90;transform:scale(.975)}}
+.reading-room .pet-album{max-height:26vh;overflow:auto}
+@media(max-width:760px){
+  aside .companion{order:1;width:213px;margin-top:20px;align-self:center}
+  .reading-room{display:block;width:88%}
+  .reading-room .companion{display:grid;grid-template-columns:minmax(58px,95px) minmax(0,1fr);align-items:center;top:0;z-index:2;width:100%;margin:0;padding:3px 0;background:#fff;border-bottom:1px solid #e8eef8}
+  .reading-room .cat-stage{grid-row:1/3;width:100%}
+  .reading-room .pet-feedback{width:100%;font-size:.84rem;margin:0}
+  .reading-room .pet-feedback:after{margin:3px auto}
+  .reading-room .pet-album{grid-column:1/-1;max-height:30vh}
+  .reading-room .pet-tools button{height:33px}
+  .reading-room .pet-tools svg{width:18px}
+  .reading-room article :is(h1,h2,h3,h4){scroll-margin-top:116px}
+}
+@media(max-height:600px) and (min-width:761px){
+  .reading-room .companion{top:4px}
+  .reading-room .cat-stage{max-width:35vh}
+}
+/* Independent joints keep the paws planted while the kitten looks around. */
+.kitten .cat-body{transform-origin:123px 194px;transition:transform .4s}
+.kitten .head{transform-origin:123px 135px;transform:rotate(var(--turn));transition:transform .38s}
+.kitten .face{transform:translate(var(--look-x),var(--look-y));transition:transform .19s}
+.kitten .iris{transform:translate(var(--look-x),var(--look-y));transition:transform .14s}
+.kitten .eyes{transform-origin:123px 87px;animation:blink 5.7s infinite}
+.kitten .tail{transform-origin:164px 180px;animation:sway 3.4s ease-in-out infinite alternate}
+.kitten .breath{transform-origin:123px 183px;animation:breathe 3.4s ease-in-out infinite alternate}
+.kitten .ear-left,.kitten .ear-right{transform-origin:0 0}
+.kitten .ear-right{animation:flick 9s infinite}
+.kitten .pendant{transform-origin:123px 141px;animation:sway 3.1s ease-in-out infinite alternate}
+.kitten .closed,.kitten .snack,.kitten .tongue,.kitten .glasses,.kitten .dream,.kitten .magic,.kitten .wave-paw,.kitten .toy{opacity:0;pointer-events:none}
+.kitten .cheeks{opacity:.23}
+.companion:is(.happy,.asleep,.eat,.dreaming) .eyes{visibility:hidden}
+.companion:is(.happy,.asleep,.eat,.dreaming) .closed,.companion:is(.happy,.eat) .cheeks{opacity:1}
+.companion:is(.happy,.rub) .head{animation:nuzzle .8s ease-in-out 2}
+.companion.flick .ear-left,.companion.flick .ear-right{animation:earTap .28s ease-in-out 3}
+.companion.swish .tail,.companion.playing .tail{animation:sway .28s ease-in-out infinite alternate}
+.companion:is(.sing,.eat,.surprise) .tongue{opacity:1;transform-origin:123px 114px;animation:chatter .35s ease-in-out infinite}
+.companion.eat .snack{opacity:1;transform-origin:125px 112px;animation:nibble 1.6s both}
+.companion.eat .head{animation:chew .34s 4}
+.companion:is(.wave,.pounce,.finish) .wave-paw{opacity:1;pointer-events:auto;transform-origin:78px 172px;animation:wave .5s ease-in-out 3}
+.companion:is(.jump,.finish,.pounce) .cat-body{animation:leap .76s ease-in-out}
+.companion:is(.crown,.finish,.jump,.surprise) .magic{opacity:1;animation:twinkle .7s ease-in-out 3}
+.companion.crown .pendant{animation:sway .19s ease-in-out 9 alternate}
+.companion.asleep .cat-body{transform:scaleY(.72)}
+.companion.asleep .head{transform:translateY(21px) rotate(-8deg)}
+.companion.asleep .tail{animation-duration:7s}
+.companion.asleep .dream{opacity:1;animation:float 3s ease-in-out infinite}
+.companion.asleep .glasses{opacity:0}
+.companion.playing .toy{opacity:1;pointer-events:auto}
+.companion.playing .toy *{pointer-events:visiblePainted}
+.companion.stretch .cat-body{animation:stretch 1.8s ease-in-out}
+.companion.knead .paw-left,.companion.knead .paw-right{animation:knead .56s ease-in-out 4}
+.companion.knead .paw-right{animation-delay:.28s}
+.companion.surprise .eyes{animation:none;transform:scale(1.11)}
+.motes{position:absolute;inset:0;pointer-events:none}
+.motes span{position:absolute;left:50%;top:56%;color:var(--color);font:400 21px/1 Georgia,serif;animation:scatter 1.3s ease-out both}
+@keyframes blink{0%,39%,43%,93%,97%,100%{transform:scaleY(1)}41%,95%{transform:scaleY(.045)}}
+@keyframes sway{from{transform:rotate(-9deg)}to{transform:rotate(10deg)}}
+@keyframes breathe{to{transform:scale(1.025,1.055)}}
+@keyframes flick{0%,75%,81%,100%{transform:rotate(0)}78%{transform:rotate(-17deg)}}
+@keyframes earTap{50%{transform:rotate(-24deg)}}
+@keyframes nuzzle{0%,100%{transform:rotate(0)}40%{transform:rotate(10deg) translateY(3px)}75%{transform:rotate(-6deg)}}
+@keyframes chatter{50%{transform:scaleY(.38)}}
+@keyframes chew{50%{transform:translateY(5px)}}
+@keyframes nibble{0%{transform:translate(-30px,35px) rotate(-28deg);opacity:0}22%,45%{transform:translateY(3px);opacity:1}100%{transform:scale(.05);opacity:0}}
+@keyframes wave{50%{transform:rotate(32deg)}}
+@keyframes leap{15%{transform:scale(1.06,.89)}44%{transform:translateY(-18px) scale(.96,1.02)}73%{transform:scale(1.04,.92)}}
+@keyframes twinkle{50%{opacity:.22}}
+@keyframes float{0%,100%{transform:translateY(3px);opacity:.34}50%{transform:translateY(-9px);opacity:1}}
+@keyframes stretch{35%,67%{transform:scale(1.06,.84) skew(-4deg)}}
+@keyframes knead{50%{transform:translateY(-10px)}}
+@keyframes scatter{0%{transform:scale(.3);opacity:0}22%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) rotate(var(--spin));opacity:0}}
+.companion.quiet *{animation:none!important;transition:none!important}
+.companion.quiet .motes{display:none}
+@media(prefers-reduced-motion:reduce){
+  .companion *{animation:none!important;transition:none!important}
+  .motes{display:none}
+}
