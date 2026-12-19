@@ -25,6 +25,12 @@
 
 图片放入 [images](images/) 后，在文章中写 `![照片说明](../images/winter.jpg)` 即可。不要粘贴来自不可信来源的 HTML 或脚本。
 
+## 随笔分页
+
+首页「随笔」下默认每页显示一篇。若想每页显示五篇，在 [build.mjs](build.mjs) 中把 `const essaysPerPage = 1;` 改为 `const essaysPerPage = 5;`，使用正整数即可。总页数会随文章数量自动调整。只有标题的随笔也占一个位置。
+
+点击页码、上一页或下一页切换，也可以在「跳至」中输入页码后按回车。分享当前页时直接复制地址栏中的链接。文章末尾的「返回随笔」会回到这篇文章所在的目录页。交互逻辑在 [essays.js](essays.js)，样式在 [style.css](style.css) 的 `.pager` 部分。
+
 ## 本地预览
 
 使用 Node.js 22，在本仓库目录运行 `npm ci --ignore-scripts` 和 `npm run build`，然后打开 `dist/index.html`。修改后重新构建即可。浏览器端不需要第三方脚本。动画在系统开启减少动态效果时默认暂停，也可通过头像旁的按钮控制。

@@ -53,6 +53,29 @@ ul{list-style:none;padding:0}
 .desc{color:var(--muted);font-size:clamp(1rem,1.3vw,1.25rem)}
 .tech{color:var(--blue);font:400 clamp(.94rem,1.27vw,1.2rem)/1.4 Arial,sans-serif;justify-self:end;white-space:nowrap}
 #essays{margin-top:clamp(32px,3.1vw,52px)}
+.pager,.pager-controls,.numbers,.pager-info,.jump label{display:flex;align-items:center}
+.pager{flex-wrap:wrap;gap:10px 24px;margin:16px 0 12px;color:var(--muted);font-size:.95rem;line-height:1.5;font-variant-numeric:tabular-nums}
+.pager-controls,.numbers{gap:clamp(2px,.42vw,7px)}
+.pager button,.jump input{font:inherit;color:inherit;background:white;border:1px solid #d4ddea;border-radius:7px;min-height:35px}
+.pager button{padding:0 12px;white-space:nowrap;transition:color .2s,border-color .2s,background .2s}
+.numbers button{background:transparent;border-color:transparent;min-width:32px;padding:0 5px}
+.numbers span{color:#7b8495;padding:0 3px}
+.pager button[aria-current]{color:#255cd5;background:#edf4ff;border-color:#d6e6ff}
+.pager button:enabled:hover,.jump input:focus-visible{color:var(--blue);border-color:#8fb6ff;background:#f6faff}
+.pager button:disabled{cursor:default;color:#818a99;border-color:var(--rule)}
+.pager-info{gap:18px;white-space:nowrap}
+.jump label{gap:7px}
+.jump input{width:4em;text-align:center;padding:0 4px;color:var(--ink)}
+.jump input:disabled{opacity:1;color:var(--muted);-webkit-text-fill-color:var(--muted)}
+.essay-list{overflow-wrap:anywhere}
+@media(max-width:520px){
+  .pager{font-size:.9rem;gap:9px 16px}
+  .pager-controls{width:100%;justify-content:space-between}
+  .pager button{min-height:38px;padding:0 7px}
+  .numbers button{min-width:29px;padding:0 3px}
+  .numbers span{padding:0}
+  .pager-info{gap:15px}
+}
 .essay{display:block;line-height:1.6;width:fit-content;padding:8px .5%;font:400 clamp(1.4rem,1.95vw,1.94rem)/1.5 var(--serif)}
 .trail{width:clamp(60px,6vw,100px);vertical-align:middle;margin-left:18px;color:var(--blue)}
 .reader{display:block;max-width:740px;width:88%;line-height:1.95;font-size:1.12rem;overflow-wrap:anywhere}

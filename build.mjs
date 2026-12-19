@@ -40,7 +40,10 @@ ${body}
 // Only the static output under dist is deployed.
 rmSync('dist', {recursive:true, force:true});
 mkdirSync('dist/essays', {recursive:true});
-for (const file of ['images','style.css','flow.js']) cpSync(file, 'dist/'+file, {recursive:true});
+for (const file of ['images','style.css','flow.js','essays.js']) cpSync(file, 'dist/'+file, {recursive:true});
+const essaysPerPage = 1;
+if (!Number.isInteger(essaysPerPage) || essaysPerPage < 1) throw Error('每页随笔数必须是正整数');
+const essayAnchor = n => n === 1 ? 'essays' : 'essays-' + n;
 const entries = [];
 for (const file of readdirSync('essays').filter(f=>f.endsWith('.md')).sort().reverse()) {
   const [heading, ...lines] = read('essays/'+file).trim().split(/\r?\n/);
@@ -50,7 +53,8 @@ for (const file of readdirSync('essays').filter(f=>f.endsWith('.md')).sort().rev
   const slug = file.slice(0,-3) + '.html';
   const label = esc(title) + trail;
   if (text) {
-    const article = `<main class="reader"><article><h1>${esc(title)}</h1>${marked.parse(text)}</article><a href="../index.html#essays">返回随笔</a></main>`;
+    const pageNumber = Math.floor(entries.length / essaysPerPage) + 1;
+    const article = `<main class="reader"><article><h1>${esc(title)}</h1>${marked.parse(text)}</article><a href="../index.html#${essayAnchor(pageNumber)}">返回随笔</a></main>`;
     writeFileSync('dist/essays/'+slug, page(title+' · '+p.name, article));
     entries.push(`<a class="essay" href="essays/${encodeURIComponent(slug)}">${label}</a>`);
   } else {
@@ -87,9 +91,28 @@ const home = `<div class="scene">
       <h2>项目</h2>
       <ul>${rows}</ul>
     </section>
-    <section id="essays"><h2>随笔</h2>${entries.join('\n')}</section>
+    <section id="essays">
+      <h2>随笔</h2>
+      <nav class="pager" aria-label="随笔分页" hidden>
+        <div class="pager-controls">
+          <button type="button" class="prev">上一页</button>
+          <div class="numbers"></div>
+          <button type="button" class="next">下一页</button>
+        </div>
+        <div class="pager-info">
+          <span class="total"></span>
+          <form class="jump" novalidate>
+            <label>跳至 <input aria-label="跳至第几页" type="number" min="1" step="1" inputmode="numeric" enterkeyhint="go"> 页</label>
+          </form>
+        </div>
+      </nav>
+      <div class="essay-list" data-page-size="${essaysPerPage}" aria-live="polite" aria-atomic="true">
+        ${entries.join('\n') || '<p>暂无随笔</p>'}
+      </div>
+    </section>
   </div>
 </main>
 </div>
+<script src="essays.js"></script>
 <script src="flow.js"></script>`;
 writeFileSync('dist/index.html',page(p.name,home,true));
