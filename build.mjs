@@ -93,6 +93,7 @@ const home = `<div class="scene">
     </section>
     <section id="essays">
       <h2>随笔</h2>
+      <hr>
       <nav class="pager" aria-label="随笔分页" hidden>
         <div class="pager-controls">
           <button type="button" class="prev">上一页</button>
