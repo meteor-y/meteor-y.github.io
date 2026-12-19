@@ -31,6 +31,10 @@
 
 点击页码、上一页或下一页切换，也可以在「跳至」中输入页码后按回车。分享当前页时直接复制地址栏中的链接。文章末尾的「返回随笔」会回到这篇文章所在的目录页。交互逻辑在 [essays.js](essays.js)，样式在 [style.css](style.css) 的 `.pager` 部分。
 
+## 首页动效
+
+在 [flow.js](flow.js) 中，`drawUpper()` 绘制介绍上方与右侧的流线，`elevation()` 控制下方波纹，`protectText()` 为介绍文字留白。手机版把流线集中在头像与介绍之间。桌面鼠标旁的图案来自 [images/onion.svg](images/onion.svg)，跟随和摆动由 `drawOnion()` 控制。头像旁的暂停按钮会同时停止流线和鼠标跟随。
+
 ## 本地预览
 
 使用 Node.js 22，在本仓库目录运行 `npm ci --ignore-scripts` 和 `npm run build`，然后打开 `dist/index.html`。修改后重新构建即可。浏览器端不需要第三方脚本。动画在系统开启减少动态效果时默认暂停，也可通过头像旁的按钮控制。

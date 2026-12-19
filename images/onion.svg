@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 76 88">
+  <defs>
+    <radialGradient id="bulb" cx=".34" cy=".34" r=".7">
+      <stop stop-color="#fffef7"/>
+      <stop offset=".52" stop-color="#fff9e8"/>
+      <stop offset=".8" stop-color="#f0e1df"/>
+      <stop offset="1" stop-color="#b595bc"/>
+    </radialGradient>
+    <linearGradient id="stem" x2=".65" y2="1">
+      <stop stop-color="#9fb762"/>
+      <stop offset=".42" stop-color="#d4d89a"/>
+      <stop offset=".77" stop-color="#f6edd9"/>
+      <stop offset="1" stop-color="#fffaee"/>
+    </linearGradient>
+    <linearGradient id="skin">
+      <stop stop-color="#c994b1"/>
+      <stop offset=".54" stop-color="#f4dee0"/>
+      <stop offset="1" stop-color="#a776a2"/>
+    </linearGradient>
+  </defs>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <path d="M33 74l-6 6m9-6-3 8m7-7 1 10m2-10 5 7m-3-8 9 5" stroke="#b59362" stroke-width="2.2"/>
+    <path d="M27 26C24 34 8 37 5 56 2 73 16 81 34 77c17 3 37-3 37-21 0-14-10-22-23-26-9-2-13-5-17-12Z" fill="url(#bulb)" stroke="#a8889c" stroke-width="1.8"/>
+    <path d="M26 30C27 23 17 16 6 7l6-5C23 13 27 14 34 22c4 5 9 7 17 10-10-1-12 3-17 7-1-5-4-8-8-9Z" fill="url(#stem)"/>
+    <path d="M6 7c13 11 18 15 20 22m-14-27c15 15 19 13 24 22 3 4 8 5 14 7" fill="none" stroke="#aea580" stroke-width="1.6"/>
+    <path d="M10 6c11 10 18 14 21 24" fill="none" stroke="#ffffde" stroke-width="2" opacity=".83"/>
+    <path d="M26 30C6 52 12 77 29 77 15 70 15 49 26 30M31 32c-8 24-2 41 5 45-13-4-15-29-5-45m6-1c18 8 24 39 7 46 11-10 7-31-7-46m7 1c22 8 27 30 13 40 8-12 2-31-13-40" fill="url(#skin)" opacity=".88"/>
+    <path d="M33 33C24 52 29 72 39 77c12-4 13-31-6-44Z" fill="#fffbea" opacity=".68"/>
+    <path d="M38 37c7 11 8 22 5 29M19 46l-2 8m38-10 3 6" stroke="#fff" fill="none" stroke-width="2.5"/>
+  </g>
+</svg>

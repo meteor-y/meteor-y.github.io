@@ -71,6 +71,7 @@ const rows = projects.map(item=>{
 }).join('\n');
 const home = `<div class="scene">
 <canvas id="sky" aria-hidden="true"></canvas>
+<img id="onion" src="images/onion.svg" alt="" width="38" height="44" hidden>
 <main>
   <aside>
     <img id="avatar" src="${esc(p.avatar)}" alt="${esc(p.name)} 的头像" width="180" height="180">
