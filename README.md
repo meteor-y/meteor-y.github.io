@@ -41,7 +41,7 @@
 
 随笔有正文时，文章页会显示戴眼镜的星团和阅读进度。电脑端固定在文章左侧，手机端缩到顶部。选中文字和停留在文末都会触发互动。只有标题的随笔仍只显示在首页。
 
-- [cat.html](cat.html) 包含猫的 SVG 图形和按钮。修改毛色可以搜索 `id="fur"`，修改眼睛颜色可以搜索 `id="amber"`。
+- [cat.html](cat.html) 包含蓝色手绘线稿和互动按钮。笔触的颗粒感由 `blue-pencil` 滤镜控制，线条颜色在 [cat.css](cat.css) 的 `--pencil` 中修改。
 - [cat.css](cat.css) 设置大小、布局和动作。在 `.companion` 中调整 `244px` 可改变首页小猫的最大宽度。
 - [cat.js](cat.js) 负责追视、互动、休息、玩球和陪读。搜索 `secrets` 查看彩蛋提示，搜索 `interact` 找到各部位的反应，搜索 `readProgress` 查看阅读进度逻辑。
 

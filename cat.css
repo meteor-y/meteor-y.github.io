@@ -1,4 +1,5 @@
 .companion{
+  --pencil:#6485bb;
   --look-x:0px;--look-y:0px;--turn:0deg;
   --progress:0%;
   width:min(100%,244px);
@@ -8,7 +9,7 @@
   font:400 .9rem/1.5 "PingFang SC","Microsoft YaHei",sans-serif;
 }
 .cat-stage{display:block;position:relative;width:100%;margin:auto;touch-action:pan-y;user-select:none;-webkit-tap-highlight-color:transparent}
-.kitten{display:block;width:100%;overflow:visible}
+.kitten{display:block;width:100%;overflow:visible;color:var(--pencil)}
 .cat-stage:hover{cursor:grab}
 .cat-stage:active{cursor:grabbing}
 .kitten [data-part]{pointer-events:visiblePainted}
@@ -17,7 +18,8 @@
 .pet-tools{display:flex;justify-content:center;align-items:center;gap:clamp(0px,.28vw,5px)}
 .pet-tools button{display:grid;place-items:center;flex:0 1 37px;min-width:29px;height:36px;border-radius:50%;transition:background .2s,color .2s,transform .2s}
 .pet-tools button:hover,.pet-tools button[aria-pressed=true],.pet-tools button[aria-expanded=true]{background:#edf4ff;color:var(--blue);transform:translateY(-1px)}
-.pet-tools svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.pet-tools{color:var(--pencil)}
+.pet-tools svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;fill:none}
 .pet-tools [aria-pressed=true] .off,.pet-tools [aria-pressed=false] .on{display:none}
 .pet-album{border-top:1px solid var(--rule);margin-top:10px;padding:10px 5px;text-align:left;font-size:.88rem}
 .pet-album p{padding-bottom:4px;color:#365584}
