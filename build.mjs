@@ -44,6 +44,15 @@ ${body}
 rmSync('dist', {recursive:true, force:true});
 mkdirSync('dist/essays', {recursive:true});
 for (const file of ['images','style.css','flow.js','essays.js','cat.css','cat.js']) cpSync(file, 'dist/'+file, {recursive:true});
+const supportCodes = readdirSync('images').filter(name => /^(wechat|alipay|support)\.(png|jpg|jpeg|webp)$/i.test(name));
+if (supportCodes.length) {
+  const images = supportCodes.map(name => {
+    const label = /^wechat/i.test(name) ? '微信收款码' : /^alipay/i.test(name) ? '支付宝收款码' : '收款码';
+    return `<img class="code" src="../images/${name}" alt="${label}">`;
+  });
+  mkdirSync('dist/support', {recursive:true});
+  writeFileSync('dist/support/index.html', read('support.html').replace('<!-- payment -->', images.join('\n')));
+}
 const essaysPerPage = 1;
 if (!Number.isInteger(essaysPerPage) || essaysPerPage < 1) throw Error('每页随笔数必须是正整数');
 const essayAnchor = n => n === 1 ? 'essays' : 'essays-' + n;
