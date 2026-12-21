@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="144" height="34" viewBox="0 0 144 34">
+  <title>请作者喝奶茶</title>
+  <rect x=".5" y=".5" width="143" height="33" rx="7" fill="#f8faff" stroke="#cedaf0"/>
+  <path d="M22 24C19 21.7 14 18.2 14 14.6A4.3 4.3 0 0 1 22 12.4A4.3 4.3 0 0 1 30 14.6C30 18.2 25 21.7 22 24Z" fill="#ffe4ef" stroke="#d24981" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="40" y="22" font-size="14" letter-spacing="1" font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif" fill="#30466a">请作者喝奶茶</text>
+</svg>

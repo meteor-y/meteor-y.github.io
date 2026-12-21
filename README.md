@@ -2,6 +2,8 @@
 
 [打开个人主页](https://meteor-y.github.io/) · [查看最近一次发布](https://github.com/meteor-y/meteor-y.github.io/actions/workflows/pages.yml)
 
+[![请作者喝奶茶](.github/sponsor.svg)](https://meteor-y.github.io/support/)
+
 ## 更新内容
 
 登录 GitHub，打开下面的文件，点右上角铅笔。改完后点 **Commit changes**，提交到 `main`。网站会自动重新发布。这个仓库公开可见，请只提交愿意公开的内容和联系方式。
